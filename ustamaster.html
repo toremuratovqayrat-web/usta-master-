@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UstaMaster — Elektrik va Santexnik Xizmatlari Toshkent</title>
+  <meta name="description" content="Uyingizdagi nosozliklarni 30 daqiqada sifatli va kafolatli hal qilamiz! Elektrik, santexnik, ta'mirlash ishlari. Bepul diagnostika, 12 oy kafolat." />
+  <meta name="keywords" content="elektrik, santexnik, usta, ta'mirlash, Toshkent, kafolat, narx kalkulyatori" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Nunito',sans-serif;background:#0A0A0F;color:#E8E8F0;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit;transition:color .2s}
+ul,ol{list-style:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,textarea,select{font-family:inherit}
+
+/* ===== VARIABLES ===== */
+:root{
+  --primary:#FF6B00;--primary-dk:#CC5500;--primary-lt:#FF8C38;
+  --accent:#FFD700;--success:#22C55E;--tg:#229ED9;
+  --dark:#0A0A0F;--dark-2:#111118;--dark-3:#1A1A24;
+  --border:rgba(255,255,255,0.08);
+  --text:#E8E8F0;--muted:#888899;--white:#FFFFFF;
+  --card:#14141E;
+  --font-display:'Unbounded',sans-serif;
+  --font-body:'Nunito',sans-serif;
+  --r-sm:6px;--r-md:12px;--r-lg:20px;--r-xl:28px;--r-full:9999px;
+  --sh-glow:0 0 40px rgba(255,107,0,0.25);
+  --tr-fast:.15s ease;--tr-normal:.3s ease;--tr-slow:.6s ease;
+  --max:1200px;--pad:1.5rem;
+}
+@media(max-width:768px){:root{--pad:1rem}}
+
+/* ===== KEYFRAMES ===== */
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+@keyframes pulse-btn{0%,100%{box-shadow:0 2px 12px rgba(255,107,0,.3)}50%{box-shadow:0 2px 22px rgba(255,107,0,.65)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes urgency-blink{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes countUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes whatsapp-ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-15deg)}40%{transform:rotate(15deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(10deg)}}
+
+/* ===== ANIMATION CLASSES ===== */
+.anim-up{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.anim-up.vis{opacity:1;transform:translateY(0)}
+.anim-in{opacity:0;transform:translateX(-20px);transition:opacity .6s ease,transform .6s ease}
+.anim-in.vis{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}.d4{transition-delay:.4s!important}.d5{transition-delay:.5s!important}
+@media(prefers-reduced-motion:reduce){.anim-up,.anim-in{opacity:1;transform:none;transition:none}}
+
+/* ===== LAYOUT ===== */
+.container{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.section{padding:6rem 0}
+.section__header{text-align:center;margin-bottom:4rem}
+.section__label{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);background:rgba(255,107,0,.12);padding:.3rem 1rem;border-radius:var(--r-full);margin-bottom:1rem;border:1px solid rgba(255,107,0,.25)}
+.section__title{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.15;color:var(--white);margin-bottom:1rem}
+.section__desc{font-size:1.1rem;color:var(--muted);max-width:540px;margin:0 auto}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-body);font-size:.95rem;font-weight:700;padding:.75rem 1.5rem;border-radius:var(--r-full);transition:transform var(--tr-fast),box-shadow var(--tr-fast),background var(--tr-fast);cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn--primary{background:var(--primary);color:var(--white);box-shadow:0 4px 20px rgba(255,107,0,.35)}
+.btn--primary:hover{background:var(--primary-lt);box-shadow:0 8px 32px rgba(255,107,0,.5)}
+.btn--outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.25)}
+.btn--outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn--call{background:var(--primary);color:var(--white);font-size:.85rem;padding:.5rem 1.1rem;animation:pulse-btn 3s infinite}
+.btn--call:hover{background:var(--primary-lt)}
+.btn--tg{background:var(--tg);color:var(--white);font-size:.85rem;padding:.65rem 1.2rem;box-shadow:0 4px 16px rgba(34,158,217,.3)}
+.btn--tg:hover{background:#1a8ec2}
+.btn--wa{background:#25D366;color:var(--white);font-size:.85rem;padding:.65rem 1.2rem;box-shadow:0 4px 16px rgba(37,211,102,.3)}
+.btn--wa:hover{background:#1db954}
+.btn--service{display:inline-flex;align-items:center;gap:.3rem;font-size:.85rem;font-weight:700;color:var(--primary);margin-top:auto;padding-top:1rem;border-top:1px solid var(--border);width:100%;transition:gap var(--tr-fast),color var(--tr-fast)}
+.btn--service:hover{color:var(--white);gap:.6rem}
+.btn--call-big{background:var(--primary);color:var(--white);width:100%;justify-content:center;font-size:1rem;padding:.85rem 1.5rem;box-shadow:0 4px 20px rgba(255,107,0,.35)}
+.btn--call-big:hover{background:var(--primary-lt)}
+
+/* ===== HEADER ===== */
+.header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 0;transition:background var(--tr-normal),box-shadow var(--tr-normal)}
+.header.scrolled{background:rgba(10,10,15,.95);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--border)}
+.header__inner{display:flex;align-items:center;gap:1.5rem}
+.logo{display:flex;align-items:center;gap:.4rem;font-family:var(--font-display);font-size:1.2rem;color:var(--white);flex-shrink:0}
+.logo__icon{font-size:1.4rem}
+.logo__text strong{color:var(--primary)}
+.nav{display:flex;align-items:center;gap:1.5rem;margin-left:auto}
+.nav__link{font-size:.9rem;font-weight:600;color:var(--muted);transition:color var(--tr-fast)}
+.nav__link:hover,.nav__link.active{color:var(--primary)}
+.burger{display:none;flex-direction:column;gap:5px;padding:4px;margin-left:auto}
+.burger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:var(--tr-normal)}
+
+/* ===== PROMO BANNER ===== */
+.promo-banner{background:linear-gradient(90deg,var(--primary-dk),var(--primary),#FF8C38);text-align:center;padding:.55rem 1rem;font-size:.85rem;font-weight:700;color:var(--white);position:relative;z-index:1001;cursor:pointer;transition:opacity var(--tr-fast)}
+.promo-banner:hover{opacity:.9}
+.promo-banner span{background:rgba(0,0,0,.2);border-radius:var(--r-full);padding:.15rem .7rem;margin-left:.5rem;font-size:.78rem}
+#promoTimer{font-family:var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:9rem 0 4rem;overflow:hidden}
+.hero__bg{position:absolute;inset:0;background:var(--dark)}
+.hero__shape{position:absolute;border-radius:50%;filter:blur(80px);opacity:.4}
+.hero__shape--1{width:600px;height:600px;background:radial-gradient(circle,rgba(255,107,0,.3),transparent 70%);top:-100px;right:-100px}
+.hero__shape--2{width:400px;height:400px;background:radial-gradient(circle,rgba(255,215,0,.15),transparent 70%);bottom:0;left:-50px}
+.hero__shape--3{width:300px;height:300px;background:radial-gradient(circle,rgba(255,107,0,.1),transparent 70%);top:50%;left:40%}
+.hero__inner{position:relative;z-index:1;max-width:780px}
+.hero__badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;color:var(--accent);background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);padding:.4rem 1rem;border-radius:var(--r-full);margin-bottom:1.5rem}
+.hero__title{font-family:var(--font-display);font-size:clamp(2.2rem,5.5vw,4rem);font-weight:900;line-height:1.1;color:var(--white);margin-bottom:1.5rem}
+.hero__highlight{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero__subtitle{font-size:1.15rem;color:var(--muted);margin-bottom:2rem;line-height:1.7}
+.hero__actions{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2rem}
+.hero__trust{display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:2rem}
+.trust-item{display:flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:600;color:var(--muted)}
+.trust-item__icon{font-size:1.1rem}
+.hero__scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:1.5rem;animation:bounce 2s infinite;color:var(--muted)}
+
+/* ===== URGENCY BAR ===== */
+.urgency-bar{background:rgba(255,107,0,.08);border:1px solid rgba(255,107,0,.2);border-radius:var(--r-xl);padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.urgency-bar__dot{width:10px;height:10px;border-radius:50%;background:var(--primary);animation:urgency-blink 1.2s infinite;flex-shrink:0}
+.urgency-bar__text{font-size:.9rem;font-weight:700;color:var(--white)}
+.urgency-bar__count{color:var(--primary);font-family:var(--font-display)}
+.urgency-bar__sub{font-size:.8rem;color:var(--muted);margin-left:auto}
+
+/* ===== PROBLEMS ===== */
+.problems{background:var(--dark-2)}
+.problems__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.problem-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:2rem;transition:transform var(--tr-normal),border-color var(--tr-normal)}
+.problem-card:hover{transform:translateY(-4px);border-color:rgba(255,107,0,.3)}
+.problem-card__icon{font-size:2.5rem;margin-bottom:1rem}
+.problem-card h3{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.problem-card p{font-size:.9rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6}
+.problem-card__solution{display:flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:700;color:var(--success);background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:var(--r-md);padding:.6rem .9rem}
+
+/* ===== HOW WE WORK ===== */
+.how-it-works{background:var(--dark)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;position:relative}
+.steps::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);opacity:.3}
+.step{text-align:center;padding:2rem 1.5rem;position:relative}
+.step__num{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-lt));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--white);margin:0 auto 1.5rem;box-shadow:0 0 0 8px rgba(255,107,0,.1)}
+.step__icon{font-size:1.6rem;margin-bottom:.8rem}
+.step h3{font-family:var(--font-display);font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.step p{font-size:.85rem;color:var(--muted);line-height:1.6}
+.step__time{display:inline-block;margin-top:.6rem;font-size:.75rem;font-weight:700;color:var(--primary);background:rgba(255,107,0,.1);padding:.2rem .6rem;border-radius:var(--r-full)}
+
+/* ===== SERVICES ===== */
+.services{background:var(--dark-2)}
+.services__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.service-card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:2rem;display:flex;flex-direction:column;gap:1rem;transition:transform var(--tr-normal),border-color var(--tr-normal),box-shadow var(--tr-normal);overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--border);transition:background var(--tr-normal)}
+.service-card:hover{transform:translateY(-6px);border-color:rgba(255,107,0,.25);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.service-card:hover::before{background:var(--primary)}
+.service-card--featured{border-color:rgba(255,107,0,.35);background:linear-gradient(160deg,rgba(255,107,0,.06) 0%,var(--card) 60%)}
+.service-card--featured::before{background:var(--primary)}
+.service-card__badge{position:absolute;top:1rem;right:1rem;font-size:.7rem;font-weight:700;color:var(--dark);background:var(--accent);padding:.2rem .6rem;border-radius:var(--r-full);letter-spacing:.05em}
+.service-card__num{font-family:var(--font-display);font-size:.75rem;font-weight:700;color:var(--primary);letter-spacing:.1em}
+.service-card__icon{font-size:2.5rem}
+.service-card__title{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--white)}
+.service-card__list{display:flex;flex-direction:column;gap:.4rem;flex-grow:1}
+.service-card__list li{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--muted)}
+.service-card__list li::before{content:'—';color:var(--primary);font-weight:700;flex-shrink:0}
+.service-card__price{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--accent)}
+
+/* ===== PRICE LIST ===== */
+.price-list{background:var(--dark)}
+.price-list__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;max-width:880px;margin:0 auto}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:2rem}
+.price-card__header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.price-card__icon{font-size:1.7rem}
+.price-card__header h3{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--white)}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.65rem 0;border-bottom:1px dashed var(--border)}
+.price-row:last-child{border-bottom:none}
+.price-row__name{font-size:.92rem;color:var(--text)}
+.price-row__value{font-family:var(--font-display);font-size:.92rem;font-weight:700;color:var(--accent);white-space:nowrap;flex-shrink:0}
+.price-list__note{text-align:center;font-size:.85rem;color:var(--muted);margin-top:2rem}
+.price-list__note a{color:var(--primary);font-weight:700;text-decoration:underline}
+
+/* ===== PRICE CALCULATOR ===== */
+.calculator{background:var(--dark)}
+.calc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:2.5rem;max-width:680px;margin:0 auto}
+.calc-card h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:2rem;text-align:center}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.calc-field{display:flex;flex-direction:column;gap:.5rem}
+.calc-field label{font-size:.85rem;font-weight:700;color:var(--muted)}
+.calc-field select,.calc-field input[type=range]{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--r-md);padding:.7rem 1rem;color:var(--white);font-size:.9rem;outline:none;transition:border-color var(--tr-fast);cursor:pointer;-webkit-appearance:none;appearance:none}
+.calc-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23FF6B00' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;padding-right:2.5rem}
+.calc-field select:focus,.calc-field input[type=number]:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,107,0,.1)}
+.calc-field select option{background:#1a1a24;color:var(--white)}
+.calc-field input[type=number]{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--r-md);padding:.7rem 1rem;color:var(--white);font-size:.9rem;outline:none;transition:border-color var(--tr-fast)}
+.calc-range-wrap{position:relative}
+.calc-range-val{position:absolute;right:0;top:-20px;font-size:.8rem;font-weight:700;color:var(--primary)}
+input[type=range]{-webkit-appearance:none;height:6px;border-radius:3px;background:rgba(255,255,255,.1);border:none!important;padding:0!important}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--primary);cursor:pointer;box-shadow:0 0 0 4px rgba(255,107,0,.2)}
+.calc-result{background:linear-gradient(135deg,rgba(255,107,0,.12),rgba(255,215,0,.06));border:1px solid rgba(255,107,0,.3);border-radius:var(--r-xl);padding:1.5rem 2rem;text-align:center;margin-top:1.5rem}
+.calc-result__label{font-size:.85rem;color:var(--muted);margin-bottom:.5rem}
+.calc-result__price{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--primary);margin-bottom:.3rem}
+.calc-result__note{font-size:.8rem;color:var(--muted)}
+.calc-result__cta{margin-top:1rem;display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+
+/* ===== WHY US ===== */
+.why-us{background:var(--dark-2)}
+.why-us__inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.why-us__desc{color:var(--muted);font-size:1.05rem;margin-bottom:2rem;line-height:1.7}
+.why-us__features{display:flex;flex-direction:column;gap:1.5rem}
+.feature{display:flex;align-items:flex-start;gap:1rem}
+.feature__icon{font-size:1.8rem;flex-shrink:0}
+.feature h4{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.2rem}
+.feature p{font-size:.9rem;color:var(--muted)}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.stat{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:1rem}
+.stat__num{display:block;font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--primary)}
+.stat__label{display:block;font-size:.75rem;color:var(--muted);margin-top:.2rem}
+.guarantee-card{background:var(--card);border:2px solid rgba(255,107,0,.3);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 0 40px rgba(255,107,0,.1)}
+.guarantee-card__header{display:flex;align-items:center;gap:1rem;background:var(--primary);padding:1.5rem 2rem}
+.guarantee-card__header span{font-size:1.8rem}
+.guarantee-card__header h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--white)}
+.guarantee-card__body{padding:2rem;display:flex;flex-direction:column;gap:1rem}
+.guarantee-item{display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px dashed var(--border);font-size:.9rem;gap:1rem}
+.guarantee-item:last-child{border-bottom:none;padding-bottom:0}
+.guarantee-item__label{color:var(--muted);font-weight:600;flex-shrink:0}
+.guarantee-item__value{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--success)}
+.guarantee-card__footer{padding:1rem 2rem;background:rgba(255,107,0,.05);border-top:1px solid var(--border)}
+.seal{font-size:.85rem;font-weight:700;color:var(--primary);text-align:center}
+
+/* ===== GALLERY ===== */
+.gallery{background:var(--dark)}
+.gallery__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.gallery-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;transition:transform var(--tr-normal)}
+.gallery-card:hover{transform:translateY(-4px)}
+.gallery-card__images{display:grid;grid-template-columns:1fr 1fr}
+.gallery-card__before,.gallery-card__after{position:relative;padding:.75rem}
+.gallery-card__after{border-left:2px solid var(--primary)}
+.gallery-card__badge{position:absolute;top:.75rem;left:.75rem;font-size:.65rem;font-weight:700;color:var(--white);background:rgba(0,0,0,.6);padding:.2rem .5rem;border-radius:var(--r-sm);z-index:1}
+.gallery-card__badge--after{background:var(--primary);left:auto;right:.75rem}
+.gallery-card__placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:140px;border-radius:var(--r-md);gap:.5rem;text-align:center}
+.gallery-card__placeholder--before{background:rgba(100,100,100,.15)}
+.gallery-card__placeholder--after{background:rgba(255,107,0,.08)}
+.gallery-card__placeholder span{font-size:2.5rem}
+.gallery-card__placeholder p{font-size:.75rem;color:var(--muted)}
+.gallery-card__info{padding:1rem 1.5rem;border-top:1px solid var(--border)}
+.gallery-card__info h4{font-family:var(--font-display);font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:.2rem}
+.gallery-card__info span{font-size:.8rem;color:var(--muted)}
+/* Video placeholder */
+.video-placeholder{background:rgba(255,107,0,.05);border:1px solid rgba(255,107,0,.2);border-radius:var(--r-xl);padding:3rem 2rem;text-align:center;margin-top:2rem;cursor:pointer;transition:background var(--tr-normal)}
+.video-placeholder:hover{background:rgba(255,107,0,.1)}
+.video-placeholder__play{width:72px;height:72px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem;transition:transform var(--tr-fast);box-shadow:0 0 0 16px rgba(255,107,0,.1)}
+.video-placeholder:hover .video-placeholder__play{transform:scale(1.1)}
+.video-placeholder h3{font-family:var(--font-display);font-size:1rem;color:var(--white);margin-bottom:.5rem}
+.video-placeholder p{font-size:.9rem;color:var(--muted)}
+
+/* ===== REVIEWS ===== */
+.reviews{background:var(--dark-2)}
+.reviews__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:3rem}
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:2rem;transition:transform var(--tr-normal),border-color var(--tr-normal)}
+.review-card:hover{transform:translateY(-4px);border-color:rgba(255,215,0,.2)}
+.review-card__stars{font-size:1rem;margin-bottom:1rem}
+.review-card__text{font-size:.95rem;color:var(--text);line-height:1.7;margin-bottom:1.5rem;font-style:italic}
+.review-card__author{display:flex;align-items:center;gap:1rem}
+.review-card__avatar{width:42px;height:42px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--white);flex-shrink:0}
+.review-card__author strong{display:block;font-size:.95rem;color:var(--white)}
+.review-card__author span{font-size:.8rem;color:var(--muted)}
+.reviews__cta{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:2rem}
+.reviews__cta p{font-size:1.1rem;color:var(--muted);margin-bottom:1rem}
+/* Google Map embed placeholder */
+.map-section{background:var(--dark)}
+.map-wrap{border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--border);height:300px;background:var(--card);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;text-align:center;margin-bottom:2rem}
+.map-wrap span{font-size:3rem}
+.map-wrap p{color:var(--muted);font-size:.9rem}
+.map-wrap a{color:var(--primary);font-weight:700;font-size:.9rem;text-decoration:underline}
+
+/* ===== FAQ ===== */
+.faq{background:var(--dark-2)}
+.faq__list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:.5rem}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:border-color var(--tr-normal)}
+.faq-item.open{border-color:rgba(255,107,0,.3)}
+.faq-item__question{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.5rem 2rem;font-size:1rem;font-weight:700;color:var(--white);text-align:left;cursor:pointer;transition:background var(--tr-fast)}
+.faq-item__question:hover{background:rgba(255,255,255,.03)}
+.faq-item__arrow{font-size:1.3rem;color:var(--primary);font-weight:700;flex-shrink:0;transition:transform var(--tr-normal);line-height:1}
+.faq-item.open .faq-item__arrow{transform:rotate(45deg)}
+.faq-item__answer{max-height:0;overflow:hidden;transition:max-height .6s ease}
+.faq-item.open .faq-item__answer{max-height:300px}
+.faq-item__answer p{padding:0 2rem 1.5rem;font-size:.95rem;color:var(--muted);line-height:1.7;border-top:1px solid var(--border);padding-top:1rem;margin-top:-1px}
+.faq-item__answer p strong{color:var(--primary)}
+
+/* ===== TELEGRAM & WHATSAPP CTA ===== */
+.tg-cta{background:linear-gradient(135deg,#0a0a0f 0%,#1a0f00 50%,#0a0a0f 100%);border-top:1px solid rgba(255,107,0,.2);border-bottom:1px solid rgba(255,107,0,.2)}
+.tg-cta__inner{display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center}
+.tg-cta__content h2{font-family:var(--font-display);font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;color:var(--white);margin-bottom:1rem}
+.tg-cta__content p{font-size:1.05rem;color:var(--muted);margin-bottom:2rem;line-height:1.7}
+.tg-cta__template{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:2rem}
+.tg-cta__template-label{font-size:.8rem;color:var(--primary);font-weight:700;margin-bottom:.5rem}
+.tg-cta__template-text{font-size:.95rem;color:var(--text);font-style:italic;line-height:1.6}
+.tg-cta__buttons{display:flex;flex-wrap:wrap;gap:.75rem}
+.phone-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:2rem;text-align:center;min-width:260px}
+.phone-card__icon{font-size:2.5rem;margin-bottom:1rem}
+.phone-card h3{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.phone-card__number{display:block;font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--primary);margin-bottom:.5rem}
+.phone-card p{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--dark-2);border-top:1px solid var(--border)}
+.footer__inner{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;padding:4rem var(--pad)}
+.footer__brand p{font-size:.9rem;color:var(--muted);margin-top:1rem;line-height:1.6;max-width:240px}
+.footer__links{display:flex;flex-direction:column;gap:.5rem}
+.footer__links h4,.footer__contact h4{font-family:var(--font-display);font-size:.85rem;font-weight:700;color:var(--white);margin-bottom:.5rem;letter-spacing:.05em}
+.footer__links a,.footer__contact a{font-size:.9rem;color:var(--muted);transition:color var(--tr-fast)}
+.footer__links a:hover,.footer__contact a:hover{color:var(--primary)}
+.footer__contact{display:flex;flex-direction:column;gap:.5rem}
+.footer__contact p{font-size:.9rem;color:var(--muted)}
+.footer__bottom{border-top:1px solid var(--border);padding:1.5rem var(--pad)}
+.footer__bottom .container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer__bottom p{font-size:.85rem;color:var(--muted)}
+.footer__badges{display:flex;gap:1.5rem}
+.footer__badges span{font-size:.8rem;color:var(--muted)}
+
+/* ===== FOOTER PAYMENTS ===== */
+.footer__payments{padding:1.5rem var(--pad);border-top:1px solid var(--border);display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.footer__payments-label{font-family:var(--font-display);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex-shrink:0}
+.footer__payments-row{display:flex;gap:.75rem;flex-wrap:wrap}
+.payment-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.5rem 1rem;border-radius:var(--r-full);transition:transform var(--tr-fast),border-color var(--tr-fast)}
+.payment-badge:hover{transform:translateY(-2px)}
+.payment-badge__icon{font-size:1.05rem}
+.payment-badge--cash{border-color:rgba(34,197,94,.35)}
+.payment-badge--click{border-color:rgba(56,189,248,.4)}
+.payment-badge--payme{border-color:rgba(59,130,246,.4)}
+.payment-badge--uzum{border-color:rgba(168,85,247,.4)}
+
+/* ===== FLOATING CTA ===== */
+.floating-cta{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;display:flex;flex-direction:column;gap:.6rem;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.floating-cta.show{opacity:1;pointer-events:auto}
+.floating-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 20px rgba(0,0,0,.4);transition:transform var(--tr-fast),box-shadow var(--tr-fast);cursor:pointer;text-decoration:none}
+.floating-btn:hover{transform:scale(1.1)}
+.floating-btn--call{background:var(--primary);animation:pulse-btn 3s infinite}
+.floating-btn--tg{background:var(--tg)}
+.floating-btn--wa{background:#25D366}
+.floating-btn__label{position:absolute;right:62px;background:rgba(10,10,15,.95);color:var(--white);font-size:.75rem;font-weight:700;padding:.3rem .7rem;border-radius:var(--r-full);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity var(--tr-fast);border:1px solid var(--border)}
+.floating-btn:hover .floating-btn__label{opacity:1}
+
+/* ===== STICKY MOBILE CTA ===== */
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:998;background:rgba(10,10,15,.97);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:.75rem 1rem;gap:.5rem}
+.sticky-cta a{flex:1;justify-content:center;font-size:.85rem;padding:.7rem .5rem}
+
+/* ===== CHAT WIDGET ===== */
+.chat-widget{position:fixed;bottom:1.5rem;left:1.5rem;z-index:999}
+.chat-bubble{background:var(--card);border:1px solid rgba(255,107,0,.3);border-radius:var(--r-xl);padding:1rem 1.25rem;max-width:min(310px,calc(100vw - 3rem));display:none;flex-direction:column;gap:.65rem;margin-bottom:.75rem;box-shadow:0 8px 32px rgba(0,0,0,.5);animation:slideDown .3s ease}
+.chat-bubble.open{display:flex}
+.chat-bubble__header{display:flex;align-items:center;gap:.6rem}
+.chat-bubble__avatar{width:36px;height:36px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.chat-bubble__name{font-size:.85rem;font-weight:700;color:var(--white)}
+.chat-bubble__status{font-size:.72rem;color:var(--success)}
+.chat-bubble__messages{display:flex;flex-direction:column;gap:.5rem;max-height:220px;overflow-y:auto;padding-right:.2rem}
+.chat-msg{background:rgba(255,255,255,.05);border-radius:var(--r-md);padding:.65rem .85rem;font-size:.85rem;line-height:1.5;max-width:88%}
+.chat-msg--bot{color:var(--text);align-self:flex-start;border-top-left-radius:4px}
+.chat-msg--user{background:var(--primary);color:var(--white);align-self:flex-end;border-top-right-radius:4px}
+.chat-typing{align-self:flex-start;font-size:.78rem;color:var(--muted);font-style:italic;padding:.1rem .85rem}
+.chat-bubble__inputrow{display:flex;gap:.5rem;align-items:center}
+.chat-bubble__inputrow input{flex:1;min-width:0;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--r-full);padding:.6rem 1rem;color:var(--white);font-size:.85rem;outline:none;transition:border-color var(--tr-fast)}
+.chat-bubble__inputrow input:focus{border-color:var(--primary)}
+.chat-bubble__send{width:38px;height:38px;border-radius:50%;background:var(--primary);color:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;transition:background var(--tr-fast)}
+.chat-bubble__send:hover{background:var(--primary-lt)}
+.chat-bubble__divider{font-size:.7rem;color:var(--muted);text-align:center;margin:.1rem 0}
+.chat-bubble__actions{display:flex;flex-direction:column;gap:.4rem}
+.chat-bubble__actions a{font-size:.8rem;font-weight:700;padding:.55rem .9rem;border-radius:var(--r-full);text-align:center;transition:opacity var(--tr-fast)}
+.chat-bubble__actions a:hover{opacity:.85}
+.chat-toggle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-lt));display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:var(--sh-glow);cursor:pointer;transition:transform var(--tr-fast),box-shadow var(--tr-fast);border:none;animation:float 3s ease-in-out infinite}
+.chat-toggle:hover{transform:scale(1.1) translateY(-2px);box-shadow:0 0 50px rgba(255,107,0,.4)}
+.chat-notif{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#ef4444;border:2px solid var(--dark);animation:urgency-blink 1.5s infinite}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .why-us__inner{grid-template-columns:1fr}
+  .footer__inner{grid-template-columns:1fr 1fr}
+  .tg-cta__inner{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .section{padding:4rem 0}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,15,.98);backdrop-filter:blur(16px);flex-direction:column;padding:2rem;border-bottom:1px solid var(--border);gap:1.5rem}
+  .nav.open{display:flex;animation:slideDown .2s ease}
+  .nav__link{font-size:1.1rem}
+  .burger{display:flex}
+  .btn--call{display:none}
+  .hero__actions{flex-direction:column}
+  .hero__actions .btn{width:100%;justify-content:center}
+  .stats-row{grid-template-columns:repeat(3,1fr)}
+  .footer__inner{grid-template-columns:1fr;gap:2rem}
+  .footer__bottom .container{flex-direction:column;text-align:center}
+  .footer__badges{justify-content:center;flex-wrap:wrap;gap:1rem}
+  .footer__payments{flex-direction:column;text-align:center}
+  .footer__payments-row{justify-content:center}
+  .chat-widget{bottom:5rem}
+  .calc-row{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .steps{gap:0}
+  .sticky-cta{display:flex}
+  .floating-cta{bottom:5rem}
+}
+@media(max-width:480px){
+  .problems__grid,.services__grid,.gallery__grid,.reviews__grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr}
+  .hero__trust{flex-direction:column;gap:.5rem}
+}
+
+/* ===== LIGHT THEME ===== */
+body.light-theme{
+  --dark:#F5F5FA;--dark-2:#FFFFFF;--dark-3:#ECECF4;
+  --border:rgba(10,10,20,0.08);
+  --text:#1A1A24;--muted:#5C5C6E;--white:#0A0A0F;
+  --card:#FFFFFF;
+}
+body.light-theme{background:var(--dark);color:var(--text)}
+body.light-theme .header.scrolled{background:rgba(255,255,255,.95);box-shadow:0 1px 0 var(--border)}
+body.light-theme .problem-card,
+body.light-theme .service-card,
+body.light-theme .price-card,
+body.light-theme .calc-card,
+body.light-theme .stat,
+body.light-theme .gallery-card,
+body.light-theme .review-card,
+body.light-theme .faq-item,
+body.light-theme .guarantee-card,
+body.light-theme .chat-bubble,
+body.light-theme .quiz-card,
+body.light-theme .blog-card{box-shadow:0 4px 24px rgba(10,10,20,.06)}
+body.light-theme .hero__bg{background:var(--dark)}
+body.light-theme .logo__text{color:var(--white)}
+body.light-theme .floating-btn__label{background:rgba(255,255,255,.97);color:var(--text);border-color:var(--border)}
+body.light-theme .nav{background:rgba(255,255,255,.98)}
+body.light-theme .sticky-cta{background:rgba(255,255,255,.97)}
+body.light-theme .calc-field select option{background:#fff;color:var(--text)}
+body.light-theme .chat-msg--bot{background:rgba(10,10,20,.04)}
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--border);font-size:1.05rem;flex-shrink:0;transition:background var(--tr-fast),transform var(--tr-fast)}
+.theme-toggle:hover{transform:scale(1.08);background:rgba(255,107,0,.12)}
+body.light-theme .theme-toggle{background:rgba(10,10,20,.05)}
+
+/* ===== LIVE SEARCH ===== */
+.live-search{max-width:480px;margin:0 auto 2.5rem;position:relative}
+.live-search input{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-full);padding:.85rem 1.3rem .85rem 2.8rem;color:var(--text);font-size:.95rem;outline:none;transition:border-color var(--tr-fast),box-shadow var(--tr-fast)}
+.live-search input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,107,0,.1)}
+.live-search__icon{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none}
+.live-search__empty{display:none;text-align:center;color:var(--muted);font-size:.95rem;padding:2rem 0}
+.live-search__empty.show{display:block}
+.hide-by-search{display:none!important}
+
+/* ===== SOCIAL PROOF POPUP ===== */
+.social-proof{position:fixed;bottom:1.5rem;left:1.5rem;z-index:997;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:.85rem 1.1rem;display:flex;align-items:center;gap:.7rem;max-width:300px;box-shadow:0 10px 36px rgba(0,0,0,.35);transform:translateY(120%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.3),opacity .35s ease;pointer-events:none}
+.social-proof.show{transform:translateY(0);opacity:1}
+.social-proof__icon{font-size:1.5rem;flex-shrink:0}
+.social-proof__title{font-size:.82rem;font-weight:700;color:var(--white);line-height:1.3}
+.social-proof__sub{font-size:.72rem;color:var(--muted);margin-top:.15rem}
+.social-proof__close{margin-left:.3rem;font-size:1rem;color:var(--muted);flex-shrink:0;pointer-events:auto;cursor:pointer;line-height:1}
+@media(max-width:768px){.social-proof{left:1rem;right:1rem;max-width:none;bottom:5.5rem}}
+
+/* ===== BEFORE/AFTER SLIDER ===== */
+.ba-slider{position:relative;width:100%;aspect-ratio:16/10;border-radius:var(--r-md);overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba-slider__before{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;background:rgba(100,100,100,.15);padding-right:34%}
+.ba-slider__after-wrap{position:absolute;inset:0;overflow:hidden;width:50%}
+.ba-slider__after{position:absolute;top:0;left:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;background:rgba(255,107,0,.08);padding-left:34%}
+.ba-slider span.emoji{font-size:1.7rem}
+.ba-slider p{font-size:.62rem;color:var(--muted);max-width:90px;line-height:1.3}
+.ba-slider__handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--primary);transform:translateX(-50%);cursor:ew-resize;z-index:2}
+.ba-slider__handle::after{content:'⟷';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.ba-slider__badge{position:absolute;top:.6rem;font-size:.65rem;font-weight:700;color:#fff;background:rgba(0,0,0,.55);padding:.2rem .55rem;border-radius:var(--r-sm);z-index:1}
+.ba-slider__badge--before{left:.6rem}
+.ba-slider__badge--after{right:.6rem;background:var(--primary)}
+
+/* ===== QUIZ ===== */
+.quiz{background:var(--dark-2)}
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:2.5rem;max-width:560px;margin:0 auto;min-height:340px;display:flex;flex-direction:column}
+.quiz-progress{display:flex;gap:.4rem;margin-bottom:1.75rem}
+.quiz-progress__seg{flex:1;height:4px;border-radius:2px;background:var(--border);overflow:hidden}
+.quiz-progress__seg.done,.quiz-progress__seg.active{background:var(--primary)}
+.quiz-step{display:none;flex-direction:column;gap:1rem;flex:1}
+.quiz-step.active{display:flex;animation:slideDown .3s ease}
+.quiz-step h3{font-family:var(--font-display);font-size:1.15rem;color:var(--white);margin-bottom:.25rem}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.quiz-opt{background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.25rem 1rem;text-align:center;display:flex;flex-direction:column;gap:.5rem;align-items:center;transition:border-color var(--tr-fast),transform var(--tr-fast),background var(--tr-fast)}
+.quiz-opt span.icon{font-size:1.8rem}
+.quiz-opt:hover{border-color:var(--primary);transform:translateY(-3px);background:rgba(255,107,0,.06)}
+.quiz-step__phone{display:flex;flex-direction:column;gap:.75rem;flex:1;justify-content:center}
+.quiz-step__phone input{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--r-md);padding:.85rem 1rem;color:var(--white);font-size:1rem;outline:none}
+.quiz-step__phone input:focus{border-color:var(--primary)}
+.quiz-back{align-self:flex-start;font-size:.8rem;color:var(--muted);margin-bottom:.5rem;cursor:pointer}
+.quiz-back:hover{color:var(--primary)}
+.quiz-done{display:none;text-align:center;flex-direction:column;gap:1rem;align-items:center;justify-content:center;flex:1}
+.quiz-done.active{display:flex;animation:slideDown .3s ease}
+.quiz-done span.big{font-size:3rem}
+.quiz-summary{font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.04);border-radius:var(--r-md);padding:.85rem 1rem;text-align:left;width:100%}
+
+/* ===== BLOG / TIPS ===== */
+.blog{background:var(--dark)}
+.blog-filters{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.blog-filter{font-size:.85rem;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:var(--r-full);padding:.5rem 1.2rem;transition:color var(--tr-fast),border-color var(--tr-fast),background var(--tr-fast)}
+.blog-filter:hover{color:var(--primary)}
+.blog-filter.active{color:#fff;background:var(--primary);border-color:var(--primary)}
+.blog__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:1.75rem;display:flex;flex-direction:column;gap:.75rem;transition:transform var(--tr-normal),border-color var(--tr-normal)}
+.blog-card:hover{transform:translateY(-4px);border-color:rgba(255,107,0,.25)}
+.blog-card__tag{align-self:flex-start;font-size:.7rem;font-weight:700;color:var(--primary);background:rgba(255,107,0,.1);padding:.2rem .65rem;border-radius:var(--r-full)}
+.blog-card__icon{font-size:1.8rem}
+.blog-card h3{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--white)}
+.blog-card p{font-size:.85rem;color:var(--muted);line-height:1.6}
+.blog-card__meta{font-size:.75rem;color:var(--muted);margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)}
+  </style>
+</head>
+<body>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+    🎁 Bugun buyurtma bering va bepul diagnostikaga ega bo'ling! Aktsiya tugashiga
+    <span id="promoTimer">03:00:00</span> qoldi
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <span class="logo__icon">⚡</span>
+        <span class="logo__text">Usta<strong>Master</strong></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#services" class="nav__link">Xizmatlar</a>
+        <a href="#calculator" class="nav__link">Narx</a>
+        <a href="#why-us" class="nav__link">Nega biz?</a>
+        <a href="#gallery" class="nav__link">Ishlarimiz</a>
+        <a href="#faq" class="nav__link">Savollar</a>
+        <a href="#contact" class="nav__link">Aloqa</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Mavzuni almashtirish" title="Tungi/Kunduzgi rejim">🌙</button>
+      <a href="tel:+998901234567" class="btn btn--call">
+        <span>📞</span> Qo'ng'iroq
+      </a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero__bg">
+      <div class="hero__shape hero__shape--1"></div>
+      <div class="hero__shape hero__shape--2"></div>
+      <div class="hero__shape hero__shape--3"></div>
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__badge anim-up">✅ 500+ bajarilgan ish · 4.9 ★ Google reyting</div>
+      <h1 class="hero__title anim-up d1">
+        Uyingizdagi nosozliklarni<br/>
+        <span class="hero__highlight">30 daqiqada</span><br/>
+        sifatli va kafolatli<br/>hal qilamiz!
+      </h1>
+      <p class="hero__subtitle anim-up d2">
+        Elektrik, santexnik, ta'mirlash — barcha ishlarga usta keladi.<br/>
+        Shartnoma. Kafolat. Shaffof narx.
+      </p>
+      <div class="hero__actions anim-up d3">
+        <a href="https://t.me/ustamaster_bot?text=Assalomu%20alaykum!%20Menga%20xizmat%20kerak." class="btn btn--primary" target="_blank">
+          💬 Telegram orqali murojaat
+        </a>
+        <a href="https://wa.me/998901234567?text=Assalomu%20alaykum!%20Menga%20xizmat%20kerak." class="btn btn--wa" target="_blank">
+          💚 WhatsApp
+        </a>
+        <a href="tel:+998901234567" class="btn btn--outline">
+          📞 +998 90 123 45 67
+        </a>
+      </div>
+      <div class="hero__trust anim-up d4">
+        <div class="trust-item"><span class="trust-item__icon">🛡️</span><span>12 oy kafolat</span></div>
+        <div class="trust-item"><span class="trust-item__icon">⚡</span><span>30 daqiqa ichida</span></div>
+        <div class="trust-item"><span class="trust-item__icon">💰</span><span>Kelish bepul</span></div>
+        <div class="trust-item"><span class="trust-item__icon">📋</span><span>Shartnoma bilan</span></div>
+      </div>
+      <!-- URGENCY -->
+      <div class="urgency-bar anim-up d5">
+        <div class="urgency-bar__dot"></div>
+        <div class="urgency-bar__text">Bugun <span class="urgency-bar__count" id="slotsLeft">4</span> ta joy qoldi!</div>
+        <div class="urgency-bar__sub">🕐 Keyingi bepul slot: bugun kechqurun</div>
+      </div>
+    </div>
+    <div class="hero__scroll"><span>↓</span></div>
+  </section>
+
+  <!-- PROBLEMS -->
+  <section class="problems section" id="problems">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Muammolaringizni bilamiz</span>
+        <h2 class="section__title">Bunday holat<br/>bo'lganmi?</h2>
+      </div>
+      <div class="problems__grid">
+        <div class="problem-card anim-in"><div class="problem-card__icon">💡</div><h3>Chiroq o'chib qoldimi?</h3><p>Elektr toki yo'qoldi, zaxira sham yoqib o'tiribsiz...</p><div class="problem-card__solution"><span>✅</span> Elektrik 30 daqiqada yetib keladi</div></div>
+        <div class="problem-card anim-in d1"><div class="problem-card__icon">🚿</div><h3>Kran tomchiyaptimi?</h3><p>Har tomchi — behuda sarflangan pul va vaqt...</p><div class="problem-card__solution"><span>✅</span> Santexnik 1 soatda bartaraf etadi</div></div>
+        <div class="problem-card anim-in d2"><div class="problem-card__icon">😤</div><h3>Usta chala tashlab ketdimi?</h3><p>Pul oldirdi, lekin ish tugamadi. Bu og'riqli...</p><div class="problem-card__solution"><span>✅</span> Bizda shartnoma — javobgarmiz</div></div>
+        <div class="problem-card anim-in d3"><div class="problem-card__icon">💸</div><h3>Narx noma'lummi?</h3><p>Ish boshida bir narx, oxirida ikki baravar ko'proq...</p><div class="problem-card__solution"><span>✅</span> Narx oldindan aytiladi, o'zgarmaydi</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="how-it-works section" id="how">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Qanday ishlaymiz?</span>
+        <h2 class="section__title">3 oddiy qadam</h2>
+        <p class="section__desc">Buyurtma berganingizdan keyin nima bo'ladi — aniq va shaffof</p>
+      </div>
+      <div class="steps">
+        <div class="step anim-up">
+          <div class="step__num">1</div>
+          <div class="step__icon">📝</div>
+          <h3>Ariza qoldirasiz</h3>
+          <p>Sayt orqali yoki telefon qilib muammoingizni aytasiz</p>
+          <span class="step__time">2 daqiqa</span>
+        </div>
+        <div class="step anim-up d1">
+          <div class="step__num">2</div>
+          <div class="step__icon">🚗</div>
+          <h3>Usta yetib boradi</h3>
+          <p>Toshkent bo'ylab 30 daqiqa ichida usta sizning oldingizga keladi</p>
+          <span class="step__time">30 daqiqa</span>
+        </div>
+        <div class="step anim-up d2">
+          <div class="step__num">3</div>
+          <div class="step__icon">✅</div>
+          <h3>Ishni qabul qilib, to'lov qilasiz</h3>
+          <p>Natijani tekshirib, kafolat hujjati bilan birga to'lovni amalga oshirasiz</p>
+          <span class="step__time">Kafolat bilan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Xizmatlar</span>
+        <h2 class="section__title">Nima qila olamiz?</h2>
+        <p class="section__desc">Har qanday uy nosozligini professional tarzda hal qilamiz</p>
+      </div>
+      <div class="live-search">
+        <span class="live-search__icon">🔍</span>
+        <input type="text" id="serviceSearch" placeholder="Xizmat qidiring: masalan rozetka, kran, plitka..." />
+      </div>
+      <p class="live-search__empty" id="serviceSearchEmpty">😕 Hech narsa topilmadi. Boshqa so'z bilan qidirib ko'ring yoki <a href="#contact" style="color:var(--primary);font-weight:700">biz bilan bog'laning</a>.</p>
+      <div class="services__grid" id="servicesGrid">
+        <div class="service-card anim-up" data-keywords="elektrik rozetka kalit sim panel avariya yorug'lik lyustra avtomat elektrika">
+          <div class="service-card__num">01</div>
+          <div class="service-card__icon">⚡</div>
+          <h3 class="service-card__title">Elektrik ishlari</h3>
+          <ul class="service-card__list">
+            <li>Rozetka va kalitlarni o'rnatish</li>
+            <li>Simlarni almashtirish</li>
+            <li>Quvvat panelini ta'mirlash</li>
+            <li>Avariya ta'mirlash</li>
+            <li>Yorug'lik o'rnatish</li>
+          </ul>
+          <div class="service-card__price">Dan 50 000 so'm</div>
+          <a href="https://t.me/ustamaster_bot?text=Assalomu%20alaykum!%20Menga%20Elektrik%20xizmati%20kerak." class="btn btn--service" target="_blank">Buyurtma berish →</a>
+        </div>
+        <div class="service-card service-card--featured anim-up d1" data-keywords="santexnik kran dush quvur unitaz smesitel suv qizdirgich sizish santexnika">
+          <div class="service-card__badge">Eng mashhur</div>
+          <div class="service-card__num">02</div>
+          <div class="service-card__icon">🔧</div>
+          <h3 class="service-card__title">Santexnik ishlari</h3>
+          <ul class="service-card__list">
+            <li>Kran va dush ta'mirlash</li>
+            <li>Quvurlarni almashtirish</li>
+            <li>Unitaz o'rnatish</li>
+            <li>Suv qizdirgich montaj</li>
+            <li>Quvur sizib ketishi</li>
+          </ul>
+          <div class="service-card__price">Dan 60 000 so'm</div>
+          <a href="https://t.me/ustamaster_bot?text=Assalomu%20alaykum!%20Menga%20Santexnik%20xizmati%20kerak." class="btn btn--service" target="_blank">Buyurtma berish →</a>
+        </div>
+        <div class="service-card anim-up d2" data-keywords="ta'mirlash gips bo'yash plitka eshik deraza parket laminat devor ta'mir">
+          <div class="service-card__num">03</div>
+          <div class="service-card__icon">🏠</div>
+          <h3 class="service-card__title">Umumiy ta'mirlash</h3>
+          <ul class="service-card__list">
+            <li>Gips va bo'yash ishlari</li>
+            <li>Plitka yotqizish</li>
+            <li>Eshik va deraza ta'mirlash</li>
+            <li>Parket va laminat</li>
+            <li>Devor yorug'lik o'rnatish</li>
+          </ul>
+          <div class="service-card__price">Dan 80 000 so'm</div>
+          <a href="https://t.me/ustamaster_bot?text=Assalomu%20alaykum!%20Menga%20Tamirlash%20xizmati%20kerak." class="btn btn--service" target="_blank">Buyurtma berish →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE LIST -->
+  <section class="price-list section" id="price-list">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Narxlarning shaffofligi</span>
+        <h2 class="section__title">Eng ko'p so'raladigan<br/>narxlar</h2>
+        <p class="section__desc">Boshlang'ich narxlar — aniq summa diagnostikadan keyin tasdiqlanadi, o'zgarmaydi</p>
+      </div>
+      <div class="price-list__grid">
+        <div class="price-card anim-up">
+          <div class="price-card__header"><span class="price-card__icon">🔧</span><h3>Santexnika</h3></div>
+          <div class="price-row"><span class="price-row__name">Kran almashtirish</span><span class="price-row__value">50 000 so'mdan</span></div>
+          <div class="price-row"><span class="price-row__name">Sifon tozalash</span><span class="price-row__value">40 000 so'mdan</span></div>
+          <div class="price-row"><span class="price-row__name">Unitaz o'rnatish</span><span class="price-row__value">100 000 so'mdan</span></div>
+        </div>
+        <div class="price-card anim-up d1">
+          <div class="price-card__header"><span class="price-card__icon">⚡</span><h3>Elektrik</h3></div>
+          <div class="price-row"><span class="price-row__name">Rozetka o'rnatish</span><span class="price-row__value">25 000 so'mdan</span></div>
+          <div class="price-row"><span class="price-row__name">Lyustra osish</span><span class="price-row__value">80 000 so'mdan</span></div>
+          <div class="price-row"><span class="price-row__name">Avtomat almashtirish</span><span class="price-row__value">35 000 so'mdan</span></div>
+        </div>
+      </div>
+      <p class="price-list__note">Narxlar uy holati va ishlatiladigan materialga ko'ra farqlanishi mumkin. Aniqroq summani <a href="#calculator">narx kalkulyatori</a> orqali hisoblang.</p>
+    </div>
+  </section>
+
+  <!-- PRICE CALCULATOR -->
+  <section class="calculator section" id="calculator">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Narx kalkulyatori</span>
+        <h2 class="section__title">Taxminiy narxni<br/>hoziroq biling</h2>
+        <p class="section__desc">Ish turini va hajmini tanlang — 10 soniyada narx hisoblang</p>
+      </div>
+      <div class="calc-card anim-up">
+        <h3>🧮 Narx hisoblash</h3>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label>Xizmat turi</label>
+            <select id="calcService" onchange="calcPrice()">
+              <option value="50000">⚡ Elektrik ishlari</option>
+              <option value="60000">🔧 Santexnik ishlari</option>
+              <option value="80000">🏠 Umumiy ta'mirlash</option>
+              <option value="45000">💡 Yorug'lik o'rnatish</option>
+              <option value="55000">🚿 Dush o'rnatish</option>
+              <option value="70000">🧱 Plitka ishlari</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>Murakkablik darajasi</label>
+            <select id="calcLevel" onchange="calcPrice()">
+              <option value="1">Oddiy</option>
+              <option value="1.5">O'rtacha</option>
+              <option value="2.2">Murakkab</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label>Material kerakmi?</label>
+            <select id="calcMaterial" onchange="calcPrice()">
+              <option value="0">Yo'q — faqat ish</option>
+              <option value="30000">Ha — Standart materiallar</option>
+              <option value="70000">Ha — Sifatli materiallar</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>Qo'shimcha xona soni</label>
+            <div class="calc-range-wrap">
+              <span class="calc-range-val" id="roomsVal">1 ta</span>
+              <input type="range" id="calcRooms" min="1" max="5" value="1" step="1" oninput="document.getElementById('roomsVal').textContent=this.value+' ta';calcPrice()">
+            </div>
+          </div>
+        </div>
+        <div class="calc-result" id="calcResult">
+          <div class="calc-result__label">Taxminiy narx:</div>
+          <div class="calc-result__price" id="calcPriceDisplay">50 000 — 75 000 so'm</div>
+          <div class="calc-result__note">⚡ Aniq narx usta kelganidan keyin — o'zgarmaydi</div>
+          <div class="calc-order-form" style="margin-top:1.25rem;display:flex;flex-direction:column;gap:.75rem;max-width:380px;margin-left:auto;margin-right:auto">
+            <input type="text" id="calcName" placeholder="Ismingiz" style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--r-md);padding:.7rem 1rem;color:var(--white);font-size:.9rem;outline:none" />
+            <input type="tel" id="calcPhone" placeholder="+998 9_ ___ __ __" style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--r-md);padding:.7rem 1rem;color:var(--white);font-size:.9rem;outline:none" />
+          </div>
+          <div class="calc-result__cta">
+            <button class="btn btn--tg" id="calcTgSubmit" type="button">💬 Buyurtma berish (Telegramga yuboriladi)</button>
+            <a href="https://wa.me/998901234567?text=Assalomu%20alaykum!%20Narx%20hisobladim.%20Xizmat%20kerak." class="btn btn--wa" target="_blank">💚 WhatsApp</a>
+          </div>
+          <p id="calcSendStatus" style="font-size:.78rem;color:var(--muted);margin-top:.6rem;min-height:1em"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI QUIZ -->
+  <section class="quiz section" id="quiz">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Tezkor so'rovnoma</span>
+        <h2 class="section__title">10 soniyada muammoingizni<br/>aniqlaymiz</h2>
+        <p class="section__desc">3 ta savolga javob bering — sizga mos ustani yo'naltiramiz</p>
+      </div>
+      <div class="quiz-card anim-up">
+        <div class="quiz-progress">
+          <div class="quiz-progress__seg active" data-seg="1"></div>
+          <div class="quiz-progress__seg" data-seg="2"></div>
+          <div class="quiz-progress__seg" data-seg="3"></div>
+        </div>
+
+        <div class="quiz-step active" data-step="1">
+          <h3>1. Sizga qaysi yo'nalishda usta kerak?</h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-answer="dir:Elektrik">
+              <span class="icon">⚡</span><span>Elektrik</span>
+            </button>
+            <button class="quiz-opt" data-answer="dir:Santexnik">
+              <span class="icon">🔧</span><span>Santexnik</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="2">
+          <div class="quiz-back" data-back>← Orqaga</div>
+          <h3>2. Muammo aynan nimada?</h3>
+          <div class="quiz-options" id="quizStep2Options"></div>
+        </div>
+
+        <div class="quiz-step" data-step="3">
+          <div class="quiz-back" data-back>← Orqaga</div>
+          <div class="quiz-step__phone">
+            <h3>3. Telefon raqamingiz?</h3>
+            <input type="tel" id="quizPhone" placeholder="+998 9_ ___ __ __" />
+            <button class="btn btn--primary" id="quizSubmit" style="justify-content:center">✅ Buyurtmani yakunlash</button>
+          </div>
+        </div>
+
+        <div class="quiz-done" data-step="done">
+          <span class="big">🎉</span>
+          <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--white)">Rahmat! Buyurtmangiz qabul qilindi</h3>
+          <div class="quiz-summary" id="quizSummary"></div>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center">
+            <a href="#" id="quizTgLink" class="btn btn--tg" target="_blank">💬 Telegramda tasdiqlash</a>
+            <a href="#" id="quizWaLink" class="btn btn--wa" target="_blank">💚 WhatsAppda tasdiqlash</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="why-us section" id="why-us">
+    <div class="container">
+      <div class="why-us__inner">
+        <div class="why-us__content anim-in">
+          <span class="section__label">Nega aynan biz?</span>
+          <h2 class="section__title">Bizda hamma ish<br/>shartnoma va<br/>kafolat asosida!</h2>
+          <p class="why-us__desc">Biz faqat ish qilmaymiz — siz natijaga ega bo'lishingizni kafolatlaymiz. Har bir buyurtma hujjatlashtiriladi.</p>
+          <div class="why-us__features">
+            <div class="feature"><div class="feature__icon">📋</div><div><h4>Shartnoma tuzamiz</h4><p>Har bir ish rasman hujjatlashtiriladi</p></div></div>
+            <div class="feature"><div class="feature__icon">🛡️</div><div><h4>12 oy kafolat</h4><p>Ish sifatiga to'liq javob beramiz</p></div></div>
+            <div class="feature"><div class="feature__icon">💎</div><div><h4>Sifatli materiallar</h4><p>Bozordan 15-20% arzon, sertifikatlangan</p></div></div>
+            <div class="feature"><div class="feature__icon">⏰</div><div><h4>Vaqtida yetib boramiz</h4><p>Kelishilgan vaqtdan kechikmaymiz</p></div></div>
+            <div class="feature"><div class="feature__icon">💳</div><div><h4>Qulay to'lov</h4><p>Naqd, Click, Payme — ish tugagach</p></div></div>
+          </div>
+        </div>
+        <div class="why-us__guarantee anim-up d1">
+          <div class="guarantee-card">
+            <div class="guarantee-card__header"><span>🏆</span><h3>Kafolat Hujjati</h3></div>
+            <div class="guarantee-card__body">
+              <div class="guarantee-item"><span class="guarantee-item__label">Ish turi:</span><span>Elektrik / Santexnik / Ta'mirlash</span></div>
+              <div class="guarantee-item"><span class="guarantee-item__label">Materiallar:</span><span>Sertifikatlangan, bozordan arzon</span></div>
+              <div class="guarantee-item"><span class="guarantee-item__label">Kafolat muddati:</span><span class="guarantee-item__value">12 oy</span></div>
+              <div class="guarantee-item"><span class="guarantee-item__label">To'lov:</span><span>Ish tugagach (Naqd / Click / Payme)</span></div>
+            </div>
+            <div class="guarantee-card__footer"><div class="seal">✅ UstaMaster kafolati</div></div>
+          </div>
+          <div class="stats-row" style="margin-top:1.5rem">
+            <div class="stat"><span class="stat__num" data-target="500">0</span><span class="stat__label">Bajarilgan ish</span></div>
+            <div class="stat"><span class="stat__num">4.9★</span><span class="stat__label">Google reyting</span></div>
+            <div class="stat"><span class="stat__num">0</span><span class="stat__label">Kelish narxi</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery section" id="gallery">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Ishlarimiz</span>
+        <h2 class="section__title">Oldin / Keyin</h2>
+        <p class="section__desc">Haqiqiy natijalar — haqiqiy mijozlar uchun</p>
+      </div>
+      <div class="gallery__grid">
+        <div class="gallery-card anim-up">
+          <div class="ba-slider" data-slider>
+            <div class="ba-slider__before"><span class="emoji">🔌</span><p>Eskirgan elektr paneli</p></div>
+            <div class="ba-slider__after-wrap"><div class="ba-slider__after"><span class="emoji">⚡</span><p>Yangi, xavfsiz panel</p></div></div>
+            <span class="ba-slider__badge ba-slider__badge--before">Oldin</span>
+            <span class="ba-slider__badge ba-slider__badge--after">Keyin</span>
+            <div class="ba-slider__handle"></div>
+          </div>
+          <div class="gallery-card__info"><h4>Elektr panel almashtirish</h4><span>⏱️ 2 soat · Toshkent</span></div>
+        </div>
+        <div class="gallery-card anim-up d1">
+          <div class="ba-slider" data-slider>
+            <div class="ba-slider__before"><span class="emoji">💧</span><p>Tomchilayotgan kran</p></div>
+            <div class="ba-slider__after-wrap"><div class="ba-slider__after"><span class="emoji">✨</span><p>Yangi kran, quruq</p></div></div>
+            <span class="ba-slider__badge ba-slider__badge--before">Oldin</span>
+            <span class="ba-slider__badge ba-slider__badge--after">Keyin</span>
+            <div class="ba-slider__handle"></div>
+          </div>
+          <div class="gallery-card__info"><h4>Kran almashtirish</h4><span>⏱️ 45 daqiqa · Chilonzor</span></div>
+        </div>
+        <div class="gallery-card anim-up d2">
+          <div class="ba-slider" data-slider>
+            <div class="ba-slider__before"><span class="emoji">🧱</span><p>Singan plitka</p></div>
+            <div class="ba-slider__after-wrap"><div class="ba-slider__after"><span class="emoji">🏠</span><p>Yangi plitka, tekis</p></div></div>
+            <span class="ba-slider__badge ba-slider__badge--before">Oldin</span>
+            <span class="ba-slider__badge ba-slider__badge--after">Keyin</span>
+            <div class="ba-slider__handle"></div>
+          </div>
+          <div class="gallery-card__info"><h4>Hammom plitka ta'mirlash</h4><span>⏱️ 3 soat · Yunusobod</span></div>
+        </div>
+      </div>
+      <!-- VIDEO SECTION -->
+      <div class="video-placeholder anim-up" onclick="alert('Video tez orada yuklanadi!')">
+        <div class="video-placeholder__play">▶</div>
+        <h3>Ish jarayonini ko'ring</h3>
+        <p>Haqiqiy usta, haqiqiy ish — video bilan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews section" id="reviews">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Mijozlar fikri</span>
+        <h2 class="section__title">Ular nima deydi?</h2>
+      </div>
+      <div class="reviews__grid">
+        <div class="review-card anim-up">
+          <div class="review-card__stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-card__text">"Ertalab soat 8da qo'ng'iroq qildim, soat 9:30da usta keldi. Elektr muammom 40 daqiqada hal bo'ldi. Kafolat hujjati ham berildi. Rahmat!"</p>
+          <div class="review-card__author"><div class="review-card__avatar">М</div><div><strong>Mansur A.</strong><span>Mirzo Ulug'bek tumani</span></div></div>
+        </div>
+        <div class="review-card anim-up d1">
+          <div class="review-card__stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-card__text">"Kran 3 kun tomchilab turdi, boshqa ustalar narxini bilmasdan oshirib yuborishdi. Bu yerda oldindan narx aytishdi, o'zgarmadi. Endi faqat shu yerga qo'ng'iroq qilaman."</p>
+          <div class="review-card__author"><div class="review-card__avatar">Г</div><div><strong>Gulnora X.</strong><span>Chilonzor tumani</span></div></div>
+        </div>
+        <div class="review-card anim-up d2">
+          <div class="review-card__stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-card__text">"Hammomni to'liq ta'mirlatdim. Materiallarni o'zlari olib kelishdi, bozordagidan arzonroq chiqdi. Ish sifati a'lo, 12 oy kafolat berishdi."</p>
+          <div class="review-card__author"><div class="review-card__avatar">Ж</div><div><strong>Jasur T.</strong><span>Yunusobod tumani</span></div></div>
+        </div>
+      </div>
+      <div class="reviews__cta">
+        <p>Google Xaritada 5 yulduz qoldiring → keyingi xizmatga <strong>10% chegirma</strong>!</p>
+        <a href="https://maps.google.com" class="btn btn--outline" target="_blank">🗺️ Google Xaritada baholash</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE MAPS SECTION -->
+  <section class="map-section section" style="padding-top:0">
+    <div class="container">
+      <div class="section__header" style="margin-bottom:2rem">
+        <span class="section__label">Bizning joylashuvimiz</span>
+        <h2 class="section__title">Toshkent bo'ylab<br/>xizmat ko'rsatamiz</h2>
+      </div>
+      <div class="map-wrap">
+        <span>🗺️</span>
+        <p>Toshkent shahrining barcha tumanlarida xizmat ko'rsatamiz</p>
+        <a href="https://maps.google.com/?q=Toshkent" target="_blank">Google Xaritada ko'rish →</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center">
+        <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);padding:.4rem 1rem;border-radius:var(--r-full);font-size:.85rem;color:var(--text)">📍 Chilonzor</span>
+        <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);padding:.4rem 1rem;border-radius:var(--r-full);font-size:.85rem;color:var(--text)">📍 Yunusobod</span>
+        <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);padding:.4rem 1rem;border-radius:var(--r-full);font-size:.85rem;color:var(--text)">📍 Mirzo Ulug'bek</span>
+        <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);padding:.4rem 1rem;border-radius:var(--r-full);font-size:.85rem;color:var(--text)">📍 Shayxontohur</span>
+        <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);padding:.4rem 1rem;border-radius:var(--r-full);font-size:.85rem;color:var(--text)">📍 Uchtepa</span>
+        <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);padding:.4rem 1rem;border-radius:var(--r-full);font-size:.85rem;color:var(--text)">📍 Yakkasaroy</span>
+        <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);padding:.4rem 1rem;border-radius:var(--r-full);font-size:.85rem;color:var(--text)">📍 Sergeli</span>
+        <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);padding:.4rem 1rem;border-radius:var(--r-full);font-size:.85rem;color:var(--text)">📍 Olmazor</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG / TIPS -->
+  <section class="blog section" id="blog">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Foydali maslahatlar</span>
+        <h2 class="section__title">Bilim bazasi</h2>
+        <p class="section__desc">Uy nosozliklarini o'zingiz tushunish uchun qisqa maslahatlar</p>
+      </div>
+      <div class="blog-filters">
+        <button class="blog-filter active" data-filter="all">Barchasi</button>
+        <button class="blog-filter" data-filter="elektrika">⚡ Elektrika oid</button>
+        <button class="blog-filter" data-filter="santexnika">🔧 Santexnikaga oid</button>
+      </div>
+      <div class="blog__grid" id="blogGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq section" id="faq">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Savollar</span>
+        <h2 class="section__title">Ko'p beriladigan<br/>savollar</h2>
+      </div>
+      <div class="faq__list">
+        <div class="faq-item"><button class="faq-item__question"><span>Usta kelishi bepulmi?</span><span class="faq-item__arrow">+</span></button><div class="faq-item__answer"><p>Ha! Agar ish bizga topshirilsa, usta kelishi va diagnostika — <strong>0 so'm!</strong> Kelish pulini faqat ish rad etilsa olamiz.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question"><span>WhatsApp orqali murojaat qilsa bo'ladimi?</span><span class="faq-item__arrow">+</span></button><div class="faq-item__answer"><p>Ha, albatta! <strong>WhatsApp, Telegram, yoki telefon</strong> orqali murojaat qilishingiz mumkin. Qaysi qulay bo'lsa shu orqali yozing.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question"><span>Materiallarni qayerdan olasizlar?</span><span class="faq-item__arrow">+</span></button><div class="faq-item__answer"><p>Bizda maxsus do'konlar bilan shartnoma bor. <strong>Bozor narxidan 15-20% arzonroq</strong> sertifikatlangan materiallarni yetkazib beramiz.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question"><span>To'lov qanday bo'ladi?</span><span class="faq-item__arrow">+</span></button><div class="faq-item__answer"><p>To'lov faqat ish tugab, natijani qabul qilib olganingizdan so'ng. <strong>Naqd pul, Click yoki Payme</strong> orqali to'lash mumkin.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question"><span>Kafolat qancha muddat?</span><span class="faq-item__arrow">+</span></button><div class="faq-item__answer"><p>Barcha ishlarga <strong>12 oy kafolat</strong> beramiz. Muammo yuzaga kelsa bepul kelib tuzatamiz. Kafolat hujjati yozma shaklda beriladi.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question"><span>Qancha vaqtda kelib qolasizlar?</span><span class="faq-item__arrow">+</span></button><div class="faq-item__answer"><p>Oddiy holatlarda <strong>30 daqiqa — 1 soat</strong> ichida yetib boramiz. Avariya holatlarda ustuvor tartibda kelamiz.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question"><span>Shartnoma tuzilsinmi?</span><span class="faq-item__arrow">+</span></button><div class="faq-item__answer"><p>Ha, har bir buyurtmaga shartnoma tuziladi. Unda ish turi, muddati, narxi va kafolat shartlari ko'rsatiladi. Bu sizning <strong>huquqingizni himoya qiladi.</strong></p></div></div>
+        <div class="faq-item"><button class="faq-item__question"><span>Kechasi ham kelib qolasizlarmi?</span><span class="faq-item__arrow">+</span></button><div class="faq-item__answer"><p>Biz <strong>9:00 dan 22:00 gacha</strong> ishlaymiz. Avariya holatlar uchun kechki vaqtda ham imkon qadar yordamga kelishga harakat qilamiz.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELEGRAM + WHATSAPP CTA -->
+  <section class="tg-cta section" id="contact">
+    <div class="container">
+      <div class="tg-cta__inner">
+        <div class="tg-cta__content">
+          <h2>Hoziroq murojaat qiling!</h2>
+          <p>Telegram yoki WhatsApp orqali yozing — bepul maslahat oling. Muammoni rasm/video orqali yuboring, narxni tezda aytamiz.</p>
+          <div class="tg-cta__template">
+            <div class="tg-cta__template-label">📱 Avtomatik xabar yuboriladi:</div>
+            <div class="tg-cta__template-text">"Assalomu alaykum! Menga [Elektrik / Santexnik] xizmati kerak. Muammo haqida rasm/video yuboryapman."</div>
+          </div>
+          <div class="tg-cta__buttons">
+            <a href="https://t.me/ustamaster_bot?text=Assalomu%20alaykum!%20Menga%20Elektrik%20xizmati%20kerak." class="btn btn--tg" target="_blank">⚡ Telegram: Elektrik</a>
+            <a href="https://t.me/ustamaster_bot?text=Assalomu%20alaykum!%20Menga%20Santexnik%20xizmati%20kerak." class="btn btn--tg" target="_blank">🔧 Telegram: Santexnik</a>
+            <a href="https://wa.me/998901234567?text=Assalomu%20alaykum!%20Menga%20xizmat%20kerak." class="btn btn--wa" target="_blank">💚 WhatsApp orqali</a>
+          </div>
+        </div>
+        <div class="tg-cta__phone">
+          <div class="phone-card">
+            <div class="phone-card__icon">📞</div>
+            <h3>Yoki qo'ng'iroq qiling</h3>
+            <a href="tel:+998901234567" class="phone-card__number">+998 90 123 45 67</a>
+            <p>Kuniga 9:00 — 22:00 gacha</p>
+            <a href="tel:+998901234567" class="btn btn--call-big">📞 Qo'ng'iroq qilish</a>
+            <br/><br/>
+            <a href="https://wa.me/998901234567" class="btn btn--wa" style="width:100%;justify-content:center" target="_blank">💚 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="logo"><span class="logo__icon">⚡</span><span class="logo__text">Usta<strong>Master</strong></span></a>
+        <p>Uyingizdagi nosozliklarni sifatli va kafolatli hal qilamiz. Toshkent bo'ylab xizmat.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Xizmatlar</h4>
+        <a href="#services">Elektrik ishlari</a>
+        <a href="#services">Santexnik ishlari</a>
+        <a href="#services">Ta'mirlash ishlari</a>
+        <a href="#price-list">Narxlar ro'yxati</a>
+        <a href="#calculator">Narx kalkulyatori</a>
+      </div>
+      <div class="footer__links">
+        <h4>Ma'lumot</h4>
+        <a href="#how">Qanday ishlaymiz?</a>
+        <a href="#why-us">Nega biz?</a>
+        <a href="#gallery">Ishlarimiz</a>
+        <a href="#faq">Savollar</a>
+      </div>
+      <div class="footer__contact">
+        <h4>Aloqa</h4>
+        <a href="tel:+998901234567">📞 +998 90 123 45 67</a>
+        <a href="https://t.me/ustamaster_bot" target="_blank">💬 Telegram</a>
+        <a href="https://wa.me/998901234567" target="_blank">💚 WhatsApp</a>
+        <a href="https://maps.google.com" target="_blank">🗺️ Google Xarita</a>
+        <p>⏰ 9:00 — 22:00</p>
+      </div>
+    </div>
+    <div class="container footer__payments">
+      <span class="footer__payments-label">To'lov usullari</span>
+      <div class="footer__payments-row">
+        <span class="payment-badge payment-badge--cash"><span class="payment-badge__icon">💵</span>Naqd pul</span>
+        <span class="payment-badge payment-badge--click"><span class="payment-badge__icon">📲</span>Click</span>
+        <span class="payment-badge payment-badge--payme"><span class="payment-badge__icon">💳</span>Payme</span>
+        <span class="payment-badge payment-badge--uzum"><span class="payment-badge__icon">🏦</span>Uzum Bank</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>© 2025 UstaMaster. Barcha huquqlar himoyalangan.</p>
+        <div class="footer__badges">
+          <span>🛡️ 12 oy kafolat</span>
+          <span>⚡ 30 daqiqada</span>
+          <span>💰 Kelish bepul</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CTA (desktop) -->
+  <div class="floating-cta" id="floatingCta">
+    <div style="position:relative">
+      <a href="tel:+998901234567" class="floating-btn floating-btn--call" aria-label="Qo'ng'iroq">
+        📞
+        <span class="floating-btn__label">Qo'ng'iroq</span>
+      </a>
+    </div>
+    <div style="position:relative">
+      <a href="https://t.me/ustamaster_bot?text=Assalomu%20alaykum!%20Menga%20xizmat%20kerak." class="floating-btn floating-btn--tg" target="_blank" aria-label="Telegram">
+        💬
+        <span class="floating-btn__label">Telegram</span>
+      </a>
+    </div>
+    <div style="position:relative">
+      <a href="https://wa.me/998901234567?text=Assalomu%20alaykum!%20Xizmat%20kerak." class="floating-btn floating-btn--wa" target="_blank" aria-label="WhatsApp">
+        💚
+        <span class="floating-btn__label">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- STICKY MOBILE BOTTOM CTA -->
+  <div class="sticky-cta" id="stickyCta" style="display:none">
+    <a href="tel:+998901234567" class="btn btn--primary" style="flex:1;justify-content:center;font-size:.85rem;padding:.7rem .5rem">📞 Qo'ng'iroq</a>
+    <a href="https://t.me/ustamaster_bot?text=Xizmat%20kerak." class="btn btn--tg" style="flex:1;justify-content:center;font-size:.85rem;padding:.7rem .5rem" target="_blank">💬 Telegram</a>
+    <a href="https://wa.me/998901234567?text=Xizmat%20kerak." class="btn btn--wa" style="flex:1;justify-content:center;font-size:.85rem;padding:.7rem .5rem" target="_blank">💚 WhatsApp</a>
+  </div>
+
+  <!-- SOCIAL PROOF POPUP -->
+  <div class="social-proof" id="socialProof">
+    <span class="social-proof__icon">✅</span>
+    <div style="flex:1">
+      <div class="social-proof__title" id="socialProofTitle">Chilonzorda usta chaqirildi</div>
+      <div class="social-proof__sub" id="socialProofSub">5 daqiqa avval</div>
+    </div>
+    <span class="social-proof__close" id="socialProofClose">✕</span>
+  </div>
+
+  <!-- CHAT WIDGET -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-bubble" id="chatBubble">
+      <div class="chat-bubble__header">
+        <div class="chat-bubble__avatar">⚡</div>
+        <div>
+          <div class="chat-bubble__name">UstaMaster</div>
+          <div class="chat-bubble__status">● Onlayn — odatda 2 daqiqada javob</div>
+        </div>
+      </div>
+      <div class="chat-bubble__messages" id="chatMessages">
+        <div class="chat-msg chat-msg--bot">Salom! 👋 Uyingizda nosozlik bormi? Savolingizni shu yerga yozing — darhol javob beramiz!</div>
+      </div>
+      <div class="chat-bubble__inputrow">
+        <input type="text" id="chatInput" placeholder="Xabaringizni yozing..." maxlength="200" />
+        <button class="chat-bubble__send" id="chatSend" aria-label="Yuborish">➤</button>
+      </div>
+      <div class="chat-bubble__divider">— yoki to'g'ridan-to'g'ri —</div>
+      <div class="chat-bubble__actions">
+        <a href="https://t.me/ustamaster_bot?text=Salom!%20Maslahat%20kerak." class="btn btn--tg" target="_blank">💬 Telegramda yozish</a>
+        <a href="https://wa.me/998901234567?text=Salom!%20Maslahat%20kerak." class="btn btn--wa" target="_blank">💚 WhatsApp</a>
+      </div>
+    </div>
+    <button class="chat-toggle" id="chatToggle" aria-label="Chat">
+      💬
+      <span class="chat-notif" id="chatNotif"></span>
+    </button>
+  </div>
+
+  <script>
+  // ── HEADER scroll ──
+  (function(){
+    const header = document.getElementById('header');
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    function onScroll(){
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+    if(burger && nav){
+      burger.addEventListener('click', ()=>{
+        const open = nav.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open);
+        const s = burger.querySelectorAll('span');
+        if(open){s[0].style.transform='translateY(7px) rotate(45deg)';s[1].style.opacity='0';s[2].style.transform='translateY(-7px) rotate(-45deg)'}
+        else{s[0].style.transform='';s[1].style.opacity='';s[2].style.transform=''}
+      });
+      nav.querySelectorAll('.nav__link').forEach(l=>l.addEventListener('click',()=>{
+        nav.classList.remove('open');
+        const s=burger.querySelectorAll('span');s[0].style.transform='';s[1].style.opacity='';s[2].style.transform='';
+      }));
+      document.addEventListener('click',e=>{if(!header.contains(e.target))nav.classList.remove('open')});
+    }
+    // Active link
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav__link[href^="#"]');
+    window.addEventListener('scroll',()=>{
+      let cur='';
+      sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id});
+      links.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+cur)});
+    },{passive:true});
+  })();
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',function(e){
+      const t=document.querySelector(this.getAttribute('href'));
+      if(!t)return;
+      e.preventDefault();
+      const hh=document.getElementById('header')?.offsetHeight||70;
+      window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-hh,behavior:'smooth'});
+    });
+  });
+
+  // ── FLOATING CTA visibility ──
+  const fc=document.getElementById('floatingCta');
+  window.addEventListener('scroll',()=>{
+    fc.classList.toggle('show', window.scrollY>300);
+  },{passive:true});
+
+  // ── STICKY MOBILE CTA ──
+  const sc=document.getElementById('stickyCta');
+  function checkMobile(){
+    if(window.innerWidth<=768){
+      sc.style.display='flex';
+      sc.style.position='fixed';
+      sc.style.bottom='0';
+      sc.style.left='0';
+      sc.style.right='0';
+      sc.style.zIndex='998';
+      sc.style.background='rgba(10,10,15,.97)';
+      sc.style.backdropFilter='blur(12px)';
+      sc.style.borderTop='1px solid rgba(255,255,255,.08)';
+      sc.style.padding='.75rem 1rem';
+      sc.style.gap='.5rem';
+    } else {
+      sc.style.display='none';
+    }
+  }
+  checkMobile();
+  window.addEventListener('resize',checkMobile);
+
+  // ── ANIMATIONS (IntersectionObserver) ──
+  (function(){
+    const els = document.querySelectorAll('.anim-up,.anim-in');
+    if(!els.length) return;
+    if('IntersectionObserver' in window){
+      const obs=new IntersectionObserver(entries=>{
+        entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}});
+      },{rootMargin:'0px 0px -60px 0px',threshold:.1});
+      els.forEach(el=>obs.observe(el));
+    } else {
+      els.forEach(el=>el.classList.add('vis'));
+    }
+  })();
+
+  // ── COUNTER ANIMATION ──
+  (function(){
+    const counters=document.querySelectorAll('[data-target]');
+    if(!counters.length) return;
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const el=e.target;
+          const target=parseInt(el.dataset.target,10);
+          if(isNaN(target))return;
+          const dur=1500,start=performance.now();
+          (function update(now){
+            const prog=Math.min((now-start)/dur,1);
+            const eased=1-Math.pow(1-prog,3);
+            el.textContent=Math.round(target*eased)+(el.dataset.suffix||'');
+            if(prog<1)requestAnimationFrame(update);
+          })(start);
+          obs.unobserve(el);
+        }
+      });
+    },{threshold:.5});
+    counters.forEach(c=>obs.observe(c));
+  })();
+
+  // ── FAQ ──
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const btn=item.querySelector('.faq-item__question');
+    if(!btn)return;
+    btn.addEventListener('click',()=>{
+      const isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!isOpen){
+        item.classList.add('open');
+        setTimeout(()=>{
+          const r=item.getBoundingClientRect();
+          if(r.bottom>window.innerHeight)item.scrollIntoView({behavior:'smooth',block:'nearest'});
+        },350);
+      }
+    });
+  });
+
+  // ── PRICE CALCULATOR ──
+  function calcPrice(){
+    const base=parseInt(document.getElementById('calcService').value)||50000;
+    const level=parseFloat(document.getElementById('calcLevel').value)||1;
+    const material=parseInt(document.getElementById('calcMaterial').value)||0;
+    const rooms=parseInt(document.getElementById('calcRooms').value)||1;
+    const low=Math.round((base*level*rooms+material)/1000)*1000;
+    const high=Math.round(low*1.45/1000)*1000;
+    const fmt=n=>n.toLocaleString('uz-UZ')+' so\'m';
+    document.getElementById('calcPriceDisplay').textContent=fmt(low)+' — '+fmt(high);
+  }
+  calcPrice();
+
+  // ── CHAT WIDGET ──
+  (function(){
+    const toggle=document.getElementById('chatToggle');
+    const bubble=document.getElementById('chatBubble');
+    const notif=document.getElementById('chatNotif');
+    const messages=document.getElementById('chatMessages');
+    const input=document.getElementById('chatInput');
+    const send=document.getElementById('chatSend');
+    let opened=false;
+    // Auto open after 8s
+    setTimeout(()=>{if(!opened){bubble.classList.add('open')}}, 8000);
+    toggle.addEventListener('click',()=>{
+      bubble.classList.toggle('open');
+      if(notif)notif.style.display='none';
+      opened=true;
+    });
+    // Close when clicking Telegram/WhatsApp escalation links
+    bubble.querySelectorAll('.chat-bubble__actions a').forEach(a=>a.addEventListener('click',()=>{
+      setTimeout(()=>bubble.classList.remove('open'),200);
+    }));
+    // On-site chat: visitor types directly, gets an instant auto-reply
+    const replies=[
+      'Rahmat! Xabaringiz qabul qilindi ✅ Operatorimiz tez orada javob beradi. Tezroq aloqa uchun pastdagi Telegram yoki WhatsApp tugmasini bosing 👇',
+      'Tushunarli! Muammoning rasmini Telegram orqali yuborsangiz, narxni darhol aniqlashtirib beramiz 📸',
+      'Albatta yordam beramiz! Qaysi tumandasiz va qanday muammo — shuni Telegram yoki WhatsApp orqali yozsangiz, usta tezroq yo\'lga chiqadi 🚗'
+    ];
+    function addMsg(text,who){
+      const div=document.createElement('div');
+      div.className='chat-msg chat-msg--'+who;
+      div.textContent=text;
+      messages.appendChild(div);
+      messages.scrollTop=messages.scrollHeight;
+    }
+    function handleSend(){
+      const val=(input.value||'').trim();
+      if(!val)return;
+      addMsg(val,'user');
+      input.value='';
+      const typing=document.createElement('div');
+      typing.className='chat-typing';
+      typing.textContent='UstaMaster yozmoqda...';
+      messages.appendChild(typing);
+      messages.scrollTop=messages.scrollHeight;
+      setTimeout(()=>{
+        typing.remove();
+        addMsg(replies[Math.floor(Math.random()*replies.length)],'bot');
+      },1100);
+    }
+    send.addEventListener('click',handleSend);
+    input.addEventListener('keydown',e=>{
+      if(e.key==='Enter'){e.preventDefault();handleSend();}
+    });
+  })();
+
+  // ── PROMO COUNTDOWN TIMER ──
+  (function(){
+    const el=document.getElementById('promoTimer');
+    if(!el)return;
+    let totalSeconds=3*3600; // resets to 3 hours to keep the offer evergreen
+    function render(){
+      const h=Math.floor(totalSeconds/3600);
+      const m=Math.floor((totalSeconds%3600)/60);
+      const s=totalSeconds%60;
+      el.textContent=[h,m,s].map(n=>String(n).padStart(2,'0')).join(':');
+    }
+    render();
+    setInterval(()=>{
+      totalSeconds--;
+      if(totalSeconds<0)totalSeconds=3*3600;
+      render();
+    },1000);
+  })();
+
+  // ── URGENCY COUNTDOWN (slots decrease randomly) ──
+  (function(){
+    const el=document.getElementById('slotsLeft');
+    if(!el) return;
+    let slots=4;
+    setInterval(()=>{
+      if(slots>1 && Math.random()<0.1){ // 10% chance every interval
+        slots--;
+        el.textContent=slots;
+      }
+    }, 15000);
+  })();
+
+  // Active nav style
+  const style=document.createElement('style');
+  style.textContent='.nav__link.active{color:var(--primary)!important}';
+  document.head.appendChild(style);
+
+  // ════════════════════════════════════════════════
+  // 1) DARK / LIGHT THEME TOGGLE
+  // ════════════════════════════════════════════════
+  (function(){
+    const toggle=document.getElementById('themeToggle');
+    if(!toggle)return;
+    const saved=localStorage.getItem('um-theme');
+    function applyTheme(theme){
+      document.body.classList.toggle('light-theme',theme==='light');
+      toggle.textContent=theme==='light'?'☀️':'🌙';
+    }
+    applyTheme(saved==='light'?'light':'dark');
+    toggle.addEventListener('click',()=>{
+      const isLight=document.body.classList.contains('light-theme');
+      const next=isLight?'dark':'light';
+      applyTheme(next);
+      localStorage.setItem('um-theme',next);
+    });
+  })();
+
+  // ════════════════════════════════════════════════
+  // 2) LIVE SEARCH — Xizmatlarni qidirish
+  // ════════════════════════════════════════════════
+  (function(){
+    const input=document.getElementById('serviceSearch');
+    const grid=document.getElementById('servicesGrid');
+    const emptyMsg=document.getElementById('serviceSearchEmpty');
+    if(!input||!grid)return;
+    const cards=Array.from(grid.querySelectorAll('.service-card'));
+    input.addEventListener('input',()=>{
+      const q=input.value.trim().toLowerCase();
+      let visibleCount=0;
+      cards.forEach(card=>{
+        const haystack=(card.dataset.keywords||'')+' '+card.querySelector('.service-card__title').textContent.toLowerCase();
+        const match=q===''||haystack.toLowerCase().includes(q);
+        card.classList.toggle('hide-by-search',!match);
+        if(match)visibleCount++;
+      });
+      emptyMsg.classList.toggle('show',visibleCount===0);
+    });
+  })();
+
+  // ════════════════════════════════════════════════
+  // 3) SOCIAL PROOF POPUPS
+  // ════════════════════════════════════════════════
+  (function(){
+    const el=document.getElementById('socialProof');
+    const titleEl=document.getElementById('socialProofTitle');
+    const subEl=document.getElementById('socialProofSub');
+    const closeBtn=document.getElementById('socialProofClose');
+    if(!el)return;
+    const districts=['Chilonzor','Yunusobod','Mirzo Ulug\'bek','Shayxontohur','Uchtepa','Yakkasaroy','Sergeli','Olmazor','Bektemir','Mirobod'];
+    const actions=[
+      'usta chaqirildi',
+      'santexnika montajiga buyurtma berildi',
+      'elektrik xizmatiga buyurtma berildi',
+      'kran ta\'mirlashga so\'rov yuborildi',
+      'plitka ishlariga buyurtma berildi',
+      'avariya xizmatiga qo\'ng\'iroq qilindi'
+    ];
+    const times=['2 daqiqa avval','5 daqiqa avval','8 daqiqa avval','12 daqiqa avval','sal oldin'];
+    let timer=null;
+    let hideTimer=null;
+    function showRandomPopup(){
+      const d=districts[Math.floor(Math.random()*districts.length)];
+      const a=actions[Math.floor(Math.random()*actions.length)];
+      const t=times[Math.floor(Math.random()*times.length)];
+      titleEl.textContent=d+'da '+a;
+      subEl.textContent=t;
+      el.classList.add('show');
+      clearTimeout(hideTimer);
+      hideTimer=setTimeout(()=>el.classList.remove('show'),6000);
+    }
+    function scheduleNext(){
+      const delay=30000+Math.random()*30000; // 30–60s
+      timer=setTimeout(()=>{showRandomPopup();scheduleNext();},delay);
+    }
+    // First popup appears a bit after page load
+    setTimeout(()=>{showRandomPopup();scheduleNext();},9000);
+    closeBtn.addEventListener('click',()=>{
+      el.classList.remove('show');
+      clearTimeout(hideTimer);
+    });
+  })();
+
+  // ════════════════════════════════════════════════
+  // 4) PRICE CALCULATOR → TELEGRAM BOT
+  // ════════════════════════════════════════════════
+  (function(){
+    const btn=document.getElementById('calcTgSubmit');
+    const status=document.getElementById('calcSendStatus');
+    if(!btn)return;
+
+    // ⚠️ TELEGRAM SOZLAMALARI:
+    // 1) @BotFather orqali bot yarating, TOKEN oling.
+    // 2) Botingizga /start yozing, keyin https://api.telegram.org/bot<TOKEN>/getUpdates orqali Chat ID toping.
+    // 3) Quyidagi ikkala qiymatni almashtiring:
+    const TELEGRAM_BOT_TOKEN='YOUR_BOT_TOKEN_HERE';
+    const TELEGRAM_CHAT_ID='YOUR_CHAT_ID_HERE';
+
+    btn.addEventListener('click',async ()=>{
+      const name=(document.getElementById('calcName').value||'').trim();
+      const phone=(document.getElementById('calcPhone').value||'').trim();
+      const price=document.getElementById('calcPriceDisplay').textContent;
+      const serviceSelect=document.getElementById('calcService');
+      const serviceName=serviceSelect.options[serviceSelect.selectedIndex].textContent;
+
+      if(!name||!phone){
+        status.style.color='#FF6B00';
+        status.textContent='Iltimos, ism va telefon raqamingizni kiriting.';
+        return;
+      }
+      if(TELEGRAM_BOT_TOKEN==='YOUR_BOT_TOKEN_HERE'){
+        // Bot sozlanmagan bo'lsa — fallback sifatida Telegram chatga yo'naltiramiz
+        const text=encodeURIComponent('Assalomu alaykum! Ism: '+name+'. Tel: '+phone+'. Xizmat: '+serviceName+'. Narx: '+price);
+        window.open('https://t.me/ustamaster_bot?text='+text,'_blank');
+        return;
+      }
+      status.style.color='var(--muted)';
+      status.textContent='Yuborilmoqda...';
+      const text='🆕 Yangi buyurtma (Kalkulyator)\n'+
+        '👤 Ism: '+name+'\n'+
+        '📞 Tel: '+phone+'\n'+
+        '🛠️ Xizmat: '+serviceName+'\n'+
+        '💰 Taxminiy narx: '+price;
+      try{
+        const res=await fetch('https://api.telegram.org/bot'+TELEGRAM_BOT_TOKEN+'/sendMessage',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text:text})
+        });
+        if(res.ok){
+          status.style.color='var(--success)';
+          status.textContent='✅ Buyurtma yuborildi! Tez orada siz bilan bog\'lanamiz.';
+          document.getElementById('calcName').value='';
+          document.getElementById('calcPhone').value='';
+        }else{
+          throw new Error('Telegram API xato');
+        }
+      }catch(err){
+        status.style.color='#FF6B00';
+        status.textContent='Xatolik yuz berdi. Iltimos Telegram orqali murojaat qiling.';
+      }
+    });
+  })();
+
+  // ════════════════════════════════════════════════
+  // 5) BEFORE / AFTER SLIDER (gallery)
+  // ════════════════════════════════════════════════
+  (function(){
+    document.querySelectorAll('[data-slider]').forEach(slider=>{
+      const afterWrap=slider.querySelector('.ba-slider__after-wrap');
+      const afterContent=slider.querySelector('.ba-slider__after');
+      const handle=slider.querySelector('.ba-slider__handle');
+      function syncAfterWidth(){
+        afterContent.style.width=slider.offsetWidth+'px';
+      }
+      syncAfterWidth();
+      window.addEventListener('resize',syncAfterWidth);
+      let dragging=false;
+      function setPos(clientX){
+        const rect=slider.getBoundingClientRect();
+        let pct=((clientX-rect.left)/rect.width)*100;
+        pct=Math.max(0,Math.min(100,pct));
+        afterWrap.style.width=pct+'%';
+        handle.style.left=pct+'%';
+      }
+      function start(e){dragging=true;e.preventDefault();}
+      function move(e){
+        if(!dragging)return;
+        const clientX=e.touches?e.touches[0].clientX:e.clientX;
+        setPos(clientX);
+      }
+      function end(){dragging=false;}
+      handle.addEventListener('mousedown',start);
+      handle.addEventListener('touchstart',start,{passive:false});
+      slider.addEventListener('mousedown',e=>{start(e);move(e);});
+      window.addEventListener('mousemove',move);
+      window.addEventListener('touchmove',move,{passive:false});
+      window.addEventListener('mouseup',end);
+      window.addEventListener('touchend',end);
+    });
+  })();
+
+  // ════════════════════════════════════════════════
+  // 6) MULTI-STEP QUIZ
+  // ════════════════════════════════════════════════
+  (function(){
+    const card=document.querySelector('.quiz-card');
+    if(!card)return;
+    const steps=card.querySelectorAll('.quiz-step');
+    const doneStep=card.querySelector('.quiz-done');
+    const segs=card.querySelectorAll('.quiz-progress__seg');
+    const step2Options=document.getElementById('quizStep2Options');
+    const answers={dir:null,issue:null,phone:null};
+
+    const issueMap={
+      Elektrik:[
+        {label:'Rozetka / lyustra',icon:'💡'},
+        {label:'Sim / panel muammosi',icon:'🔌'},
+        {label:'Avariya holati',icon:'🚨'},
+        {label:'Boshqa',icon:'❓'}
+      ],
+      Santexnik:[
+        {label:'Quvurlar sizmoqda',icon:'💧'},
+        {label:'Kran / smesitel',icon:'🚿'},
+        {label:'Unitaz muammosi',icon:'🚽'},
+        {label:'Boshqa',icon:'❓'}
+      ]
+    };
+
+    function goToStep(n){
+      steps.forEach(s=>s.classList.toggle('active',s.dataset.step===String(n)));
+      doneStep.classList.remove('active');
+      segs.forEach(seg=>{
+        const segNum=parseInt(seg.dataset.seg,10);
+        seg.classList.toggle('active',segNum===n);
+        seg.classList.toggle('done',segNum<n);
+      });
+    }
+
+    // Step 1: direction
+    card.querySelectorAll('[data-step="1"] .quiz-opt').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const dir=btn.dataset.answer.split(':')[1];
+        answers.dir=dir;
+        step2Options.innerHTML='';
+        issueMap[dir].forEach(opt=>{
+          const b=document.createElement('button');
+          b.className='quiz-opt';
+          b.dataset.answer='issue:'+opt.label;
+          b.innerHTML='<span class="icon">'+opt.icon+'</span><span>'+opt.label+'</span>';
+          b.addEventListener('click',()=>{
+            answers.issue=opt.label;
+            goToStep(3);
+          });
+          step2Options.appendChild(b);
+        });
+        goToStep(2);
+      });
+    });
+
+    // Back buttons
+    card.querySelectorAll('[data-back]').forEach(b=>{
+      b.addEventListener('click',()=>{
+        const current=card.querySelector('.quiz-step.active');
+        const n=parseInt(current.dataset.step,10);
+        if(n>1)goToStep(n-1);
+      });
+    });
+
+    // Step 3: phone + submit
+    document.getElementById('quizSubmit').addEventListener('click',()=>{
+      const phone=(document.getElementById('quizPhone').value||'').trim();
+      if(!phone){
+        document.getElementById('quizPhone').style.borderColor='var(--primary)';
+        return;
+      }
+      answers.phone=phone;
+      const summary='Yo\'nalish: '+answers.dir+'<br/>Muammo: '+answers.issue+'<br/>Telefon: '+answers.phone;
+      document.getElementById('quizSummary').innerHTML=summary;
+      const msg=encodeURIComponent('Assalomu alaykum! Kvizdan: Yo\'nalish — '+answers.dir+', Muammo — '+answers.issue+', Tel — '+answers.phone);
+      document.getElementById('quizTgLink').href='https://t.me/ustamaster_bot?text='+msg;
+      document.getElementById('quizWaLink').href='https://wa.me/998901234567?text='+msg;
+      steps.forEach(s=>s.classList.remove('active'));
+      segs.forEach(seg=>{seg.classList.add('done');seg.classList.remove('active')});
+      doneStep.classList.add('active');
+    });
+  })();
+
+  // ════════════════════════════════════════════════
+  // 7) BLOG / TIPS — dinamik render + filtr
+  // ════════════════════════════════════════════════
+  (function(){
+    const grid=document.getElementById('blogGrid');
+    if(!grid)return;
+    const articles=[
+      {cat:'elektrika',icon:'🔌',title:'Rozetkani qanday to\'g\'ri tanlash kerak?',desc:'Quvvat, joylashuv va xavfsizlik standartlariga ko\'ra rozetka tanlash bo\'yicha qisqa qo\'llanma.',meta:'⏱️ 3 daqiqa o\'qish'},
+      {cat:'elektrika',icon:'💡',title:'Lyustra osishda 5 ta xavfsizlik qoidasi',desc:'O\'z-o\'zidan lyustra osishdan oldin albatta bilishingiz kerak bo\'lgan asosiy qoidalar.',meta:'⏱️ 4 daqiqa o\'qish'},
+      {cat:'elektrika',icon:'⚡',title:'Nega avtomat (probka) tez-tez tushadi?',desc:'Elektr tarmog\'ida avtomatning tushib ketishiga sabab bo\'ladigan asosiy holatlar.',meta:'⏱️ 3 daqiqa o\'qish'},
+      {cat:'santexnika',icon:'🚿',title:'Kranni o\'zingiz to\'g\'rilash mumkinmi?',desc:'Tomchilayotgan kranning oddiy sabablari va qachon mutaxassis chaqirish kerakligi.',meta:'⏱️ 4 daqiqa o\'qish'},
+      {cat:'santexnika',icon:'🚽',title:'Unitaz tiqilib qolsa nima qilish kerak?',desc:'Vantuz va boshqa oddiy usullar bilan tiqilishni bartaraf etish bo\'yicha maslahatlar.',meta:'⏱️ 3 daqiqa o\'qish'},
+      {cat:'santexnika',icon:'💧',title:'Quvur sizishining 4 ta asosiy sababi',desc:'Uy quvurlarida sizish nimadan kelib chiqishi va uni qanday oldini olish mumkinligi.',meta:'⏱️ 5 daqiqa o\'qish'}
+    ];
+    function render(filter){
+      grid.innerHTML='';
+      articles.filter(a=>filter==='all'||a.cat===filter).forEach(a=>{
+        const card=document.createElement('div');
+        card.className='blog-card anim-up vis';
+        card.innerHTML=
+          '<span class="blog-card__tag">'+(a.cat==='elektrika'?'⚡ Elektrika':'🔧 Santexnika')+'</span>'+
+          '<div class="blog-card__icon">'+a.icon+'</div>'+
+          '<h3>'+a.title+'</h3>'+
+          '<p>'+a.desc+'</p>'+
+          '<div class="blog-card__meta">'+a.meta+'</div>';
+        grid.appendChild(card);
+      });
+    }
+    render('all');
+    document.querySelectorAll('.blog-filter').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.blog-filter').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.filter);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
